@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado — TechStore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="pagina-interna">
+
+<header class="header scrolled">
+    <nav class="nav container">
+        <a href="index.html" class="logo">Tech<span>Store</span></a>
+    </nav>
+</header>
+
+<main class="confirmacao-page container">
+    <div class="confirmacao-box">
+        <div class="confirmacao-icon">✅</div>
+        <h1>Pedido confirmado!</h1>
+        <p class="confirmacao-sub">Obrigado pela sua compra, <strong id="conf-nome"></strong>!</p>
+
+        <div class="confirmacao-detalhes">
+            <div class="conf-linha"><span>Número do pedido</span><strong id="conf-numero">#0000</strong></div>
+            <div class="conf-linha"><span>Total pago</span><strong id="conf-total">R$ 0,00</strong></div>
+            <div class="conf-linha"><span>Forma de pagamento</span><strong id="conf-pagamento"></strong></div>
+            <div class="conf-linha"><span>Endereço de entrega</span><strong id="conf-endereco"></strong></div>
+        </div>
+
+        <div id="conf-instrucoes" class="conf-instrucoes"></div>
+
+        <div class="confirmacao-acoes">
+            <a href="index.html" class="btn-primary">Voltar à loja</a>
+            <button onclick="window.print()" class="btn-secundario">🖨️ Imprimir comprovante</button>
+        </div>
+    </div>
+</main>
+
+<script>
+const pedido = JSON.parse(sessionStorage.getItem('pedido_confirmado') || '{}');
+
+if (!pedido.pedido_id) {
+    window.location.href = 'index.html';
+} else {
+    document.getElementById('conf-nome').textContent     = pedido.nome;
+    document.getElementById('conf-numero').textContent   = '#' + String(pedido.pedido_id).padStart(4, '0');
+    document.getElementById('conf-total').textContent    = parseFloat(pedido.total).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    document.getElementById('conf-endereco').textContent = `${pedido.endereco}, ${pedido.numero} — ${pedido.cidade}/${pedido.estado}`;
+
+    const pagamentos = { cartao: '💳 Cartão de Crédito', pix: '⚡ PIX', boleto: '📄 Boleto Bancário' };
+    document.getElementById('conf-pagamento').textContent = pagamentos[pedido.forma_pagamento] || pedido.forma_pagamento;
+
+    const instrucoes = {
+        pix: `<div class="pix-confirmacao"><h4>⚡ Pague agora via PIX</h4><p>Chave PIX: <strong>contato@techstore.com.br</strong></p><p>Valor: <strong>${parseFloat(pedido.total).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong></p></div>`,
+        boleto: `<div class="pix-confirmacao"><h4>📄 Seu boleto foi gerado</h4><p>Vencimento: <strong>${new Date(Date.now() + 3*24*60*60*1000).toLocaleDateString('pt-BR')}</strong></p><button class="btn-primary" onclick="alert('Em produção real, o boleto seria baixado aqui!')">Baixar boleto</button></div>`,
+        cartao: `<div class="pix-confirmacao sucesso"><h4>✅ Pagamento aprovado!</h4><p>Seu pagamento no cartão foi processado com sucesso.</p><p>Prazo de entrega: <strong>5 a 10 dias úteis</strong></p></div>`
+    };
+    document.getElementById('conf-instrucoes').innerHTML = instrucoes[pedido.forma_pagamento] || '';
+    sessionStorage.removeItem('pedido_confirmado');
+}
+</script>
+</body>
+</html>

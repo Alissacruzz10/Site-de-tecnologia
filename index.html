@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Tecnologia que transforma</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header" id="header">
+    <nav class="nav container">
+        <a href="index.html" class="logo">Tech<span>Store</span></a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#produtos">Produtos</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+        <div class="nav-acoes">
+            <a href="pagina_carrinho.html" class="btn-carrinho">
+                🛒 <span id="contador-carrinho">0</span>
+            </a>
+            <a href="login.php" class="btn-outline">Admin</a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<section class="carrossel-section" id="inicio">
+    <div class="carrossel" id="carrossel">
+        <div class="carrossel-track" id="carrossel-track">
+
+            <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1593640408182-31c228fdd8c6?w=1400')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content container">
+                    <span class="slide-tag">Novidade</span>
+                    <h2>Notebooks de alta performance</h2>
+                    <p>Poder e leveza para o seu dia a dia profissional</p>
+                    <a href="#produtos" class="btn-primary">Ver produtos</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=1400')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content container">
+                    <span class="slide-tag">Destaque</span>
+                    <h2>Smartphones do futuro</h2>
+                    <p>Câmeras incríveis, bateria duradoura e muito mais</p>
+                    <a href="#produtos" class="btn-primary">Explorar</a>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1547082299-de196ea013d6?w=1400')">
+                <div class="slide-overlay"></div>
+                <div class="slide-content container">
+                    <span class="slide-tag">Oferta</span>
+                    <h2>Acessórios que fazem a diferença</h2>
+                    <p>Complete seu setup com o que há de melhor</p>
+                    <a href="#produtos" class="btn-primary">Conferir</a>
+                </div>
+            </div>
+
+        </div>
+        <button class="carrossel-btn prev" id="btn-prev">←</button>
+        <button class="carrossel-btn next" id="btn-next">→</button>
+        <div class="carrossel-dots" id="carrossel-dots"></div>
+    </div>
+</section>
+
+<section class="produtos-section" id="produtos">
+    <div class="container">
+        <div class="secao-titulo">
+            <h2>Nossos Produtos</h2>
+            <p>Tecnologia selecionada para você</p>
+        </div>
+        <div class="produtos-grid" id="produtos-grid">
+            <div class="produto-skeleton"></div>
+            <div class="produto-skeleton"></div>
+            <div class="produto-skeleton"></div>
+            <div class="produto-skeleton"></div>
+            <div class="produto-skeleton"></div>
+            <div class="produto-skeleton"></div>
+        </div>
+    </div>
+</section>
+
+<section class="sobre-section" id="sobre">
+    <div class="container sobre-grid">
+        <div class="sobre-texto">
+            <span class="sobre-tag">Quem somos</span>
+            <h2>A Tech Store nasceu da paixão por tecnologia</h2>
+            <p>Somos uma empresa especializada em produtos de tecnologia de alta qualidade. Nossa missão é conectar pessoas às melhores soluções tecnológicas do mercado, com preços justos e atendimento excepcional.</p>
+            <p>Desde 2023, ajudamos milhares de clientes a encontrar o produto ideal para suas necessidades.</p>
+            <div class="sobre-stats">
+                <div class="stat"><strong>+2.000</strong><span>Clientes satisfeitos</span></div>
+                <div class="stat"><strong>+200</strong><span>Produtos disponíveis</span></div>
+                <div class="stat"><strong>2 anos</strong><span>No mercado</span></div>
+            </div>
+        </div>
+        <div class="sobre-imagem">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600" alt="Equipe TechStore">
+        </div>
+    </div>
+</section>
+
+<footer class="footer" id="contato">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo logo-footer">Tech<span>Store</span></a>
+            <p>Tecnologia que transforma seu dia a dia. Qualidade, inovação e confiança em cada produto.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navegação</h4>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#sobre">Sobre nós</a></li>
+            </ul>
+        </div>
+        <div class="footer-contato">
+            <h4>Contato</h4>
+            <p>📞 (11) 9999-0000</p>
+            <p>✉️ contato@techstore.com.br</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2023 TechStore. Todos os direitos reservados.</p>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="carrinho-ui.js"></script>
+</body>
+</html>
